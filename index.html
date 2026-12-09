@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#020914">
+
 <title>ULTRON AI — Advanced Voice Assistant</title>
 
 <style>
@@ -13,6 +14,7 @@
     --panel:rgba(3,15,31,.94);
     --blue:#00bfff;
     --cyan:#00f0ff;
+    --light:#a8f4ff;
     --gold:#ffb52e;
     --red:#ff3045;
     --text:#e4f8ff;
@@ -35,12 +37,18 @@ body {
     align-items:center;
     color:var(--text);
     font-family:"Segoe UI",Arial,sans-serif;
+
     background:
-      radial-gradient(ellipse at 50% 38%,rgba(0,145,255,.24),transparent 45%),
-      radial-gradient(circle at 10% 10%,rgba(0,220,255,.12),transparent 28%),
-      radial-gradient(circle at 90% 85%,rgba(0,100,255,.15),transparent 30%),
+      radial-gradient(ellipse at 50% 38%,
+        rgba(0,145,255,.24),transparent 45%),
+      radial-gradient(circle at 10% 10%,
+        rgba(0,220,255,.12),transparent 28%),
+      radial-gradient(circle at 90% 85%,
+        rgba(0,100,255,.15),transparent 30%),
       linear-gradient(135deg,#01040b,#06172a,#020812);
 }
+
+/* BACKGROUND GRID */
 
 body::before {
     content:"";
@@ -49,8 +57,8 @@ body::before {
     pointer-events:none;
     z-index:-2;
     background-image:
-      linear-gradient(rgba(0,190,255,.07) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(0,190,255,.07) 1px,transparent 1px);
+        linear-gradient(rgba(0,190,255,.07) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(0,190,255,.07) 1px,transparent 1px);
     background-size:40px 40px;
     animation:gridMove 20s linear infinite;
 }
@@ -58,6 +66,8 @@ body::before {
 @keyframes gridMove {
     to {background-position:40px 40px;}
 }
+
+/* SCANNING EFFECT */
 
 .scanline {
     position:fixed;
@@ -67,13 +77,20 @@ body::before {
     top:-150px;
     pointer-events:none;
     z-index:10;
-    background:linear-gradient(transparent,rgba(0,190,255,.07),rgba(0,220,255,.15),transparent);
+    background:linear-gradient(
+        transparent,
+        rgba(0,190,255,.07),
+        rgba(0,220,255,.15),
+        transparent
+    );
     animation:scan 7s linear infinite;
 }
 
 @keyframes scan {
     to {top:110%;}
 }
+
+/* CORNER HUD */
 
 .corner {
     position:fixed;
@@ -112,10 +129,13 @@ body::before {
     border-right:2px solid;
 }
 
+/* HEADER */
+
 header {
     width:100%;
     text-align:center;
     margin-bottom:14px;
+    position:relative;
 }
 
 .brand {
@@ -126,21 +146,36 @@ header {
     margin-bottom:12px;
 }
 
+/* ARC REACTOR STYLE CORE */
+
 .reactor {
     width:125px;
     height:125px;
-    margin:20px auto;
+    margin:12px auto 18px;
     position:relative;
     border-radius:50%;
     display:flex;
     justify-content:center;
     align-items:center;
-    background:radial-gradient(circle,
-      #fff 0%,#d5fbff 5%,#00eaff 13%,#0784bd 27%,
-      #063b68 43%,#020d20 60%,transparent 70%);
+
+    background:
+      radial-gradient(circle,
+        #ffffff 0%,
+        #d5fbff 5%,
+        #00eaff 13%,
+        #0784bd 27%,
+        #063b68 43%,
+        #020d20 60%,
+        transparent 70%);
+
     border:2px solid var(--cyan);
-    box-shadow:0 0 12px var(--cyan),0 0 30px rgba(0,190,255,.7),
-      0 0 65px rgba(0,150,255,.4),inset 0 0 22px var(--blue);
+
+    box-shadow:
+        0 0 12px var(--cyan),
+        0 0 30px rgba(0,190,255,.7),
+        0 0 65px rgba(0,150,255,.4),
+        inset 0 0 22px var(--blue);
+
     animation:reactorGlow 3s ease-in-out infinite alternate;
 }
 
@@ -169,7 +204,10 @@ header {
     height:30px;
     border-radius:50%;
     background:white;
-    box-shadow:0 0 15px white,0 0 35px var(--cyan),0 0 65px var(--blue);
+    box-shadow:
+        0 0 15px white,
+        0 0 35px var(--cyan),
+        0 0 65px var(--blue);
 }
 
 @keyframes rotate {
@@ -177,7 +215,10 @@ header {
 }
 
 @keyframes reactorGlow {
-    to {filter:brightness(1.45);transform:scale(1.04);}
+    to {
+        filter:brightness(1.45);
+        transform:scale(1.04);
+    }
 }
 
 .reactor.talk {
@@ -185,7 +226,10 @@ header {
 }
 
 .reactor.listen {
-    box-shadow:0 0 20px var(--cyan),0 0 55px var(--cyan),0 0 100px var(--blue);
+    box-shadow:
+        0 0 20px var(--cyan),
+        0 0 55px var(--cyan),
+        0 0 100px var(--blue);
 }
 
 @keyframes talkPulse {
@@ -197,7 +241,10 @@ h1 {
     font-size:3rem;
     letter-spacing:.45em;
     color:#e8fbff;
-    text-shadow:0 0 8px var(--cyan),0 0 22px var(--blue),0 0 45px #008cff;
+    text-shadow:
+        0 0 8px var(--cyan),
+        0 0 22px var(--blue),
+        0 0 45px #008cff;
 }
 
 .subtitle {
@@ -216,6 +263,8 @@ h1 {
     text-shadow:0 0 12px var(--gold);
 }
 
+/* TOP INFORMATION */
+
 .system-info {
     display:flex;
     justify-content:center;
@@ -230,7 +279,10 @@ h1 {
 .system-info span::before {
     content:"● ";
     color:#00ff99;
+    text-shadow:0 0 10px #00ff99;
 }
+
+/* MAIN LAYOUT */
 
 .dashboard {
     width:100%;
@@ -240,6 +292,8 @@ h1 {
     gap:12px;
     align-items:stretch;
 }
+
+/* SIDE HUD PANELS */
 
 .side-panel {
     background:rgba(3,17,34,.78);
@@ -274,16 +328,17 @@ h1 {
 .hud-value {
     color:#e4faff;
     font-size:.85rem;
-    overflow-wrap:anywhere;
 }
 
-.active {
+.hud-value.active {
     color:#00ffac;
 }
 
-.warning {
+.hud-value.warning {
     color:var(--gold);
 }
+
+/* CIRCULAR DECORATION */
 
 .mini-reactor {
     width:85px;
@@ -313,6 +368,8 @@ h1 {
     letter-spacing:1px;
 }
 
+/* CHAT PANEL */
+
 main {
     height:65vh;
     min-height:450px;
@@ -324,7 +381,9 @@ main {
     border:1px solid rgba(0,205,255,.5);
     border-radius:10px;
     overflow:hidden;
-    box-shadow:0 0 25px rgba(0,180,255,.15),0 0 65px rgba(0,0,0,.7);
+    box-shadow:
+        0 0 25px rgba(0,180,255,.15),
+        0 0 65px rgba(0,0,0,.7);
     backdrop-filter:blur(15px);
 }
 
@@ -344,6 +403,8 @@ main {
 .online {
     color:#00ffac;
 }
+
+/* CHAT MESSAGES */
 
 #log {
     flex:1;
@@ -376,14 +437,21 @@ main {
 }
 
 @keyframes messageIn {
-    from {opacity:0;transform:translateY(8px);}
-    to {opacity:1;transform:translateY(0);}
+    from {
+        opacity:0;
+        transform:translateY(8px);
+    }
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
 }
 
 .bot {
     align-self:flex-start;
     background:rgba(0,130,190,.14);
     border-left:3px solid var(--cyan);
+    box-shadow:0 0 12px rgba(0,200,255,.06);
 }
 
 .me {
@@ -397,6 +465,8 @@ main {
     opacity:.55;
     font-style:italic;
 }
+
+/* SUGGESTED COMMANDS */
 
 .chips {
     display:flex;
@@ -415,6 +485,13 @@ main {
     font-weight:400;
     border:1px solid rgba(0,190,255,.3);
 }
+
+.chips button:hover {
+    color:white;
+    border-color:var(--cyan);
+}
+
+/* INPUT FORM */
 
 form {
     display:flex;
@@ -467,6 +544,18 @@ button:disabled {
     background:linear-gradient(135deg,#007eb8,#03426c);
 }
 
+.mic,.stop {
+    background:#092038;
+}
+
+.mic.on {
+    background:#a30e2b;
+    border-color:var(--red);
+    box-shadow:0 0 15px var(--red);
+}
+
+/* CONTROL BUTTONS */
+
 .controls {
     display:flex;
     justify-content:center;
@@ -476,7 +565,7 @@ button:disabled {
 }
 
 .controls button {
-    min-width:160px;
+    min-width:145px;
 }
 
 .voice-toggle {
@@ -488,11 +577,7 @@ button:disabled {
     border-color:var(--red);
 }
 
-.enable-btn {
-    border-color:#00ffac;
-    color:#00ffac;
-    min-width:210px;
-}
+/* FOOTER */
 
 .footer {
     text-align:center;
@@ -502,22 +587,63 @@ button:disabled {
     margin:8px 0 15px;
 }
 
+/* MOBILE */
+
 @media(max-width:950px) {
-    .dashboard {grid-template-columns:1fr;}
-    .side-panel {display:none;}
-    main {max-width:850px;}
+    .dashboard {
+        grid-template-columns:1fr;
+    }
+
+    .side-panel {
+        display:none;
+    }
+
+    main {
+        max-width:850px;
+    }
 }
 
 @media(max-width:600px) {
-    body {padding:10px;}
-    h1 {font-size:2.2rem;}
-    .reactor {width:95px;height:95px;}
-    main {height:65vh;min-height:420px;}
-    form {flex-wrap:wrap;}
-    input {order:3;flex-basis:100%;}
-    .msg {max-width:95%;}
-    .system-info {gap:10px;font-size:.58rem;}
-    .corner {width:40px;height:40px;}
+    body {
+        padding:10px;
+    }
+
+    h1 {
+        font-size:2.2rem;
+    }
+
+    .reactor {
+        width:95px;
+        height:95px;
+    }
+
+    main {
+        height:65vh;
+        min-height:420px;
+    }
+
+    form {
+        flex-wrap:wrap;
+    }
+
+    input {
+        order:3;
+        flex-basis:100%;
+    }
+
+    .msg {
+        max-width:95%;
+    }
+
+    .system-info {
+        gap:10px;
+        font-size:.58rem;
+    }
+
+    .corner {
+        width:40px;
+        height:40px;
+    }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -539,6 +665,7 @@ button:disabled {
 <div class="corner bottom-right"></div>
 
 <header>
+
     <p class="brand">STARK INDUSTRIES • ADVANCED SYSTEMS</p>
 
     <div class="reactor" id="eye">
@@ -547,7 +674,9 @@ button:disabled {
 
     <h1>ULTRON</h1>
 
-    <p class="subtitle">ADVANCED ARTIFICIAL INTELLIGENCE</p>
+    <p class="subtitle">
+        ADVANCED ARTIFICIAL INTELLIGENCE
+    </p>
 
     <p id="status">SYSTEM INITIALIZING...</p>
 
@@ -555,13 +684,17 @@ button:disabled {
         <span>CORE ONLINE</span>
         <span>VOICE READY</span>
         <span>HUD ACTIVE</span>
-        <span>WAKE WORD READY</span>
+        <span>SECURE MODE</span>
     </div>
+
 </header>
 
 <div class="dashboard">
 
+    <!-- LEFT HUD -->
+
     <aside class="side-panel">
+
         <p class="side-title">◈ SYSTEM MONITOR</p>
 
         <div class="hud-item">
@@ -575,8 +708,8 @@ button:disabled {
         </div>
 
         <div class="hud-item">
-            <p class="hud-label">WAKE WORD</p>
-            <p class="hud-value" id="wakeState">DISABLED</p>
+            <p class="hud-label">MICROPHONE</p>
+            <p class="hud-value" id="micState">STANDBY</p>
         </div>
 
         <div class="hud-item">
@@ -591,9 +724,13 @@ button:disabled {
         <p class="hud-label" style="text-align:center">
             ENERGY CORE
         </p>
+
     </aside>
 
+    <!-- MAIN CHAT -->
+
     <main>
+
         <div class="panel-header">
             <span>◈ ULTRON COMMAND CENTRE</span>
             <span class="online">● ONLINE</span>
@@ -604,21 +741,33 @@ button:disabled {
         <div class="chips" id="chips"></div>
 
         <form id="form">
+
+            <button type="button" class="mic" id="mic">
+                🎤 MIC
+            </button>
+
             <input
                 id="input"
-                placeholder="Type your command..."
+                placeholder="Speak or enter your command..."
                 autocomplete="off"
             >
 
-            <button type="submit" class="send">SEND</button>
+            <button type="submit" class="send">
+                SEND
+            </button>
 
-            <button type="button" id="stop" class="stop">
+            <button type="button" class="stop" id="stop">
                 STOP
             </button>
+
         </form>
+
     </main>
 
+    <!-- RIGHT HUD -->
+
     <aside class="side-panel">
+
         <p class="side-title">◈ SYSTEM DETAILS</p>
 
         <div class="hud-item">
@@ -645,15 +794,12 @@ button:disabled {
             <p class="hud-label">COMMAND STATUS</p>
             <p class="hud-value warning" id="commandState">WAITING</p>
         </div>
+
     </aside>
 
 </div>
 
 <div class="controls">
-
-    <button id="enableWake" class="enable-btn">
-        ◉ ENABLE WAKE WORD
-    </button>
 
     <button id="voiceToggle" class="voice-toggle">
         🔊 VOICE ON
@@ -678,15 +824,14 @@ button:disabled {
 const log = document.getElementById("log");
 const input = document.getElementById("input");
 const eye = document.getElementById("eye");
+const mic = document.getElementById("mic");
 const statusEl = document.getElementById("status");
-
 const stopBtn = document.getElementById("stop");
 const voiceToggle = document.getElementById("voiceToggle");
-const enableWake = document.getElementById("enableWake");
 const form = document.getElementById("form");
 
 const voiceState = document.getElementById("voiceState");
-const wakeState = document.getElementById("wakeState");
+const micState = document.getElementById("micState");
 const clockEl = document.getElementById("clock");
 const dateEl = document.getElementById("date");
 const commandState = document.getElementById("commandState");
@@ -696,45 +841,13 @@ let recognition = null;
 let listening = false;
 let shouldListen = false;
 let speaking = false;
-let awaitingCommand = false;
 let restartTimer = null;
 let interimMessage = null;
 let microphoneGranted = false;
-let manualStop = false;
 
 const SpeechRecognition =
     window.SpeechRecognition ||
     window.webkitSpeechRecognition;
-
-
-/* =====================================
-   STATUS AND CHAT
-===================================== */
-
-function status(message) {
-    statusEl.textContent = message;
-}
-
-function addMessage(message,type) {
-
-    const div = document.createElement("div");
-
-    div.className = "msg " + type;
-    div.textContent = message;
-
-    log.appendChild(div);
-    log.scrollTop = log.scrollHeight;
-
-    return div;
-}
-
-function clearInterim() {
-
-    if (interimMessage) {
-        interimMessage.remove();
-        interimMessage = null;
-    }
-}
 
 
 /* =====================================
@@ -757,6 +870,7 @@ function updateClock() {
 }
 
 updateClock();
+
 setInterval(updateClock,1000);
 
 
@@ -846,7 +960,9 @@ function speak(message) {
     utterance.rate = 0.90;
     utterance.volume = 1;
 
-    if (!femaleVoice) loadFemaleVoice();
+    if (!femaleVoice) {
+        loadFemaleVoice();
+    }
 
     if (femaleVoice) {
         utterance.voice = femaleVoice;
@@ -891,7 +1007,41 @@ function speak(message) {
 
 
 /* =====================================
-   STOP SPEAKING
+   STATUS AND CHAT
+===================================== */
+
+function status(message) {
+    statusEl.textContent = message;
+}
+
+function addMessage(message,type) {
+
+    const div = document.createElement("div");
+
+    div.className = "msg " + type;
+
+    div.textContent = message;
+
+    log.appendChild(div);
+
+    log.scrollTop = log.scrollHeight;
+
+    return div;
+}
+
+function clearInterim() {
+
+    if (interimMessage) {
+
+        interimMessage.remove();
+
+        interimMessage = null;
+    }
+}
+
+
+/* =====================================
+   STOP VOICE
 ===================================== */
 
 function stopVoice() {
@@ -905,25 +1055,33 @@ function stopVoice() {
     voiceState.textContent = "READY";
 
     eye.classList.remove("talk");
+
+    stopBtn.textContent = "STOP";
 }
 
 
 /* =====================================
-   WAKE WORD LISTENING
+   MICROPHONE LISTENING
 ===================================== */
 
 function setListening(value) {
 
     listening = value;
 
+    mic.classList.toggle("on",value);
+
     eye.classList.toggle("listen",value);
 
-    wakeState.textContent = value
-        ? "SCANNING"
-        : shouldListen ? "RECONNECTING" : "DISABLED";
+    mic.textContent = value
+        ? "🔴 LISTENING"
+        : "🎤 MIC";
+
+    micState.textContent = value
+        ? "LISTENING"
+        : "STANDBY";
 
     if (value) {
-        status("LISTENING FOR HEY ULTRON...");
+        status("LISTENING... SPEAK YOUR COMMAND");
     }
 }
 
@@ -942,30 +1100,39 @@ function scheduleRestart() {
         }
 
         try {
+
             recognition.start();
+
         } catch(error) {
+
             scheduleRestart();
         }
 
-    },800);
+    },700);
 }
 
 function resumeListening() {
 
     if (shouldListen && !speaking && !listening) {
+
         scheduleRestart();
+
+    } else if (!shouldListen) {
+
+        status("SYSTEM READY.");
     }
 }
 
 function stopListening() {
 
     shouldListen = false;
-    awaitingCommand = false;
 
     clearTimeout(restartTimer);
+
     clearInterim();
 
     if (recognition && listening) {
+
         try {
             recognition.stop();
         } catch(error) {}
@@ -973,106 +1140,29 @@ function stopListening() {
 
     setListening(false);
 
-    wakeState.textContent = "DISABLED";
-
-    enableWake.textContent = "◉ ENABLE WAKE WORD";
-
-    status("WAKE WORD SYSTEM DISABLED.");
+    status("MICROPHONE LISTENING STOPPED.");
 }
 
 
 /* =====================================
-   WAKE WORD DETECTION
+   START MICROPHONE
 ===================================== */
 
-function normalizeText(text) {
+async function startListening() {
 
-    return text
-        .toLowerCase()
-        .replace(/[.,!?]/g," ")
-        .replace(/\s+/g," ")
-        .trim();
-}
+    if (!recognition) {
 
-function processVoiceText(transcript) {
-
-    const text = normalizeText(transcript);
-
-    if (!text) return;
-
-    const wakePattern = /\bhey\s+ultron\b/i;
-
-    /* WAITING FOR WAKE WORD */
-
-    if (!awaitingCommand) {
-
-        const match = text.match(wakePattern);
-
-        if (!match) {
-            return;
-        }
-
-        const remaining = text
-            .slice(match.index + match[0].length)
-            .trim();
-
-        addMessage("Hey Ultron","me");
-
-        if (remaining) {
-
-            awaitingCommand = false;
-
-            handleCommand(remaining);
-
-        } else {
-
-            awaitingCommand = true;
-
-            status("ULTRON ACTIVATED. SPEAK YOUR COMMAND.");
-
-            addMessage(
-                "Yes, I am listening. What can I do for you?",
-                "bot"
-            );
-
-            speak("Yes, I am listening. What can I do for you?");
-        }
-
-        return;
-    }
-
-    /* COMMAND AFTER WAKE WORD */
-
-    awaitingCommand = false;
-
-    handleCommand(text);
-}
-
-
-/* =====================================
-   START WAKE WORD ENGINE
-===================================== */
-
-async function startWakeWord() {
-
-    if (!SpeechRecognition) {
-
-        status("SPEECH RECOGNITION NOT SUPPORTED.");
-
-        addMessage(
-            "Please use the latest Google Chrome or Microsoft Edge browser.",
-            "bot"
-        );
+        status("VOICE RECOGNITION NOT SUPPORTED.");
 
         return;
     }
 
     if (!window.isSecureContext) {
 
-        status("HTTPS OR LOCALHOST REQUIRED.");
+        status("USE HTTPS OR LOCALHOST.");
 
         addMessage(
-            "Run this project using VS Code Live Server or HTTPS to enable microphone access.",
+            "Microphone access requires HTTPS or localhost. Run this project using VS Code Live Server.",
             "bot"
         );
 
@@ -1097,7 +1187,7 @@ async function startWakeWord() {
             status("MICROPHONE PERMISSION DENIED.");
 
             addMessage(
-                "Please allow microphone permission in your browser settings.",
+                "Please allow microphone access in Chrome settings.",
                 "bot"
             );
 
@@ -1105,134 +1195,20 @@ async function startWakeWord() {
         }
     }
 
-    if (!recognition) {
-
-        recognition = new SpeechRecognition();
-
-        recognition.lang = "en-IN";
-
-        recognition.continuous = true;
-
-        recognition.interimResults = true;
-
-        recognition.maxAlternatives = 1;
-
-        recognition.onstart = () => {
-
-            setListening(true);
-        };
-
-        recognition.onresult = event => {
-
-            let interim = "";
-
-            let finalText = "";
-
-            for (
-                let i = event.resultIndex;
-                i < event.results.length;
-                i++
-            ) {
-
-                const transcript =
-                    event.results[i][0].transcript;
-
-                if (event.results[i].isFinal) {
-                    finalText += transcript;
-                } else {
-                    interim += transcript;
-                }
-            }
-
-            if (interim && awaitingCommand) {
-
-                if (!interimMessage) {
-
-                    interimMessage = addMessage(
-                        interim,
-                        "me interim"
-                    );
-
-                } else {
-
-                    interimMessage.textContent = interim;
-                }
-            }
-
-            if (finalText.trim()) {
-
-                clearInterim();
-
-                processVoiceText(finalText);
-            }
-        };
-
-        recognition.onerror = event => {
-
-            clearInterim();
-
-            if (
-                event.error === "not-allowed" ||
-                event.error === "service-not-allowed"
-            ) {
-
-                shouldListen = false;
-
-                setListening(false);
-
-                status("MICROPHONE ACCESS BLOCKED.");
-
-                wakeState.textContent = "DISABLED";
-
-                enableWake.textContent = "◉ ENABLE WAKE WORD";
-
-                return;
-            }
-
-            if (event.error === "audio-capture") {
-
-                shouldListen = false;
-
-                setListening(false);
-
-                status("NO MICROPHONE FOUND.");
-
-                return;
-            }
-
-            if (event.error === "network") {
-                status("SPEECH NETWORK ERROR. CHECK INTERNET.");
-            }
-        };
-
-        recognition.onend = () => {
-
-            clearInterim();
-
-            setListening(false);
-
-            if (shouldListen && !speaking) {
-                scheduleRestart();
-            }
-        };
-    }
-
     stopVoice();
 
     shouldListen = true;
-    manualStop = false;
 
-    enableWake.textContent = "■ DISABLE WAKE WORD";
+    if (!listening) {
 
-    wakeState.textContent = "SCANNING";
+        try {
 
-    try {
+            recognition.start();
 
-        recognition.start();
+        } catch(error) {
 
-    } catch(error) {
-
-        scheduleRestart();
+            scheduleRestart();
+        }
     }
 }
 
@@ -1369,6 +1345,7 @@ function openWebsite(url,name) {
     const tab = window.open(url,"_blank");
 
     if (!tab) {
+
         return "Your browser blocked the website. Allow pop-ups and try again.";
     }
 
@@ -1377,7 +1354,7 @@ function openWebsite(url,name) {
 
 
 /* =====================================
-   JOKES
+   ULTRON JOKES
 ===================================== */
 
 const jokes = [
@@ -1401,7 +1378,8 @@ const jokes = [
 
 function executeCommand(raw) {
 
-    const q = normalizeText(raw);
+    const q = raw.toLowerCase().trim()
+        .replace(/[.!?]+$/,"");
 
     if (!q) {
         return "Please give me a command.";
@@ -1410,26 +1388,30 @@ function executeCommand(raw) {
     /* GREETINGS */
 
     if (/^(hello|hi|hey|good morning|good evening)\b/.test(q)) {
+
         return "Greetings. Ultron systems are online. I am listening.";
     }
 
     /* IDENTITY */
 
     if (/who are you|your name/.test(q)) {
+
         return "I am Ultron, your personal artificial intelligence assistant.";
     }
 
     /* HOW ARE YOU */
 
     if (/how are you/.test(q)) {
+
         return "All systems are operational. Ready for your command.";
     }
 
     /* TIME */
 
     if (/\btime\b/.test(q)) {
+
         return "The current time is " +
-            new Date().toLocaleTimeString("en-IN");
+            new Date().toLocaleTimeString();
     }
 
     /* DATE */
@@ -1448,12 +1430,13 @@ function executeCommand(raw) {
     /* JOKES */
 
     if (/joke/.test(q)) {
+
         return jokes[Math.floor(Math.random()*jokes.length)];
     }
 
     /* STOP SPEAKING */
 
-    if (/^(stop speaking|silence|be quiet)$/.test(q)) {
+    if (/^(stop speaking|silence|be quiet|shut up)$/.test(q)) {
 
         stopVoice();
 
@@ -1462,11 +1445,11 @@ function executeCommand(raw) {
 
     /* STOP LISTENING */
 
-    if (/^(stop listening|disable wake word)$/.test(q)) {
+    if (/^(stop listening|disable microphone)$/.test(q)) {
 
         stopListening();
 
-        return "Wake word system disabled.";
+        return "Microphone listening disabled.";
     }
 
     /* MUTE */
@@ -1506,7 +1489,7 @@ function executeCommand(raw) {
 
     if (/^(help|commands|what can you do)$/.test(q)) {
 
-        return "I can open websites, search Google, find YouTube videos, calculate numbers, tell jokes, announce date and time, and control my voice.";
+        return "I can open websites, search Google, find YouTube videos, calculate numbers, tell jokes, announce date and time, and control my microphone and voice.";
     }
 
     /* OPEN WEBSITE */
@@ -1522,6 +1505,7 @@ function executeCommand(raw) {
             .replace(/\s+/g,"");
 
         if (websites[name]) {
+
             return openWebsite(websites[name],name);
         }
 
@@ -1551,6 +1535,7 @@ function executeCommand(raw) {
         return openWebsite(
             "https://www.google.com/search?q=" +
             encodeURIComponent(query),
+
             "Google search for " + query
         );
     }
@@ -1568,6 +1553,7 @@ function executeCommand(raw) {
         return openWebsite(
             "https://www.youtube.com/results?search_query=" +
             encodeURIComponent(query),
+
             "YouTube results for " + query
         );
     }
@@ -1596,8 +1582,11 @@ function executeCommand(raw) {
     ) {
 
         try {
+
             return "The answer is " + calculate(expression);
+
         } catch(error) {
+
             return "I could not calculate that expression.";
         }
     }
@@ -1614,8 +1603,6 @@ function handleCommand(command) {
 
     if (!command.trim()) return;
 
-    clearInterim();
-
     addMessage(command,"me");
 
     commandState.textContent = "PROCESSING";
@@ -1627,8 +1614,11 @@ function handleCommand(command) {
     commandState.textContent = "COMPLETED";
 
     if (voiceEnabled) {
+
         speak(response);
+
     } else {
+
         resumeListening();
     }
 }
@@ -1651,20 +1641,150 @@ form.addEventListener("submit",event => {
 
 
 /* =====================================
-   ENABLE / DISABLE WAKE WORD
+   SPEECH RECOGNITION
 ===================================== */
 
-enableWake.addEventListener("click",() => {
+if (SpeechRecognition) {
 
-    if (shouldListen) {
+    recognition = new SpeechRecognition();
 
-        stopListening();
+    recognition.lang = "en-IN";
 
-    } else {
+    recognition.continuous = false;
 
-        startWakeWord();
-    }
-});
+    recognition.interimResults = true;
+
+    recognition.maxAlternatives = 1;
+
+    recognition.onstart = () => {
+
+        setListening(true);
+    };
+
+    recognition.onresult = event => {
+
+        let interim = "";
+
+        let finalText = "";
+
+        for (
+            let i = event.resultIndex;
+            i < event.results.length;
+            i++
+        ) {
+
+            const transcript =
+                event.results[i][0].transcript;
+
+            if (event.results[i].isFinal) {
+
+                finalText += transcript;
+
+            } else {
+
+                interim += transcript;
+            }
+        }
+
+        /* LIVE TRANSCRIPTION */
+
+        if (interim) {
+
+            if (!interimMessage) {
+
+                interimMessage = addMessage(
+                    interim,
+                    "me interim"
+                );
+
+            } else {
+
+                interimMessage.textContent = interim;
+            }
+        }
+
+        /* FINAL COMMAND */
+
+        if (finalText.trim()) {
+
+            clearInterim();
+
+            handleCommand(finalText.trim());
+        }
+    };
+
+    recognition.onerror = event => {
+
+        clearInterim();
+
+        if (
+            event.error === "not-allowed" ||
+            event.error === "service-not-allowed"
+        ) {
+
+            shouldListen = false;
+
+            setListening(false);
+
+            status("MICROPHONE ACCESS BLOCKED.");
+
+            return;
+        }
+
+        if (event.error === "audio-capture") {
+
+            shouldListen = false;
+
+            setListening(false);
+
+            status("NO MICROPHONE FOUND.");
+
+            return;
+        }
+
+        if (event.error === "network") {
+
+            status("SPEECH NETWORK ERROR. CHECK INTERNET.");
+        }
+
+        if (event.error === "no-speech") {
+
+            status("NO SPEECH DETECTED. LISTENING AGAIN...");
+        }
+    };
+
+    recognition.onend = () => {
+
+        clearInterim();
+
+        setListening(false);
+
+        if (shouldListen && !speaking) {
+
+            scheduleRestart();
+        }
+    };
+
+    /* MIC BUTTON */
+
+    mic.addEventListener("click",() => {
+
+        if (shouldListen) {
+
+            stopListening();
+
+        } else {
+
+            startListening();
+        }
+    });
+
+} else {
+
+    mic.disabled = true;
+
+    status("USE GOOGLE CHROME OR MICROSOFT EDGE.");
+}
 
 
 /* =====================================
@@ -1675,16 +1795,17 @@ stopBtn.addEventListener("click",() => {
 
     stopVoice();
 
-    if (shouldListen) {
-        status("VOICE STOPPED. LISTENING FOR HEY ULTRON.");
-    } else {
-        status("SYSTEM READY.");
-    }
+    status(
+        shouldListen
+            ? "VOICE STOPPED. MICROPHONE READY."
+            : "SYSTEM READY."
+    );
 });
 
 document.addEventListener("keydown",event => {
 
     if (event.key === "Escape") {
+
         stopVoice();
     }
 });
@@ -1703,6 +1824,7 @@ voiceToggle.addEventListener("click",() => {
         : "🔇 VOICE OFF";
 
     if (!voiceEnabled) {
+
         stopVoice();
     }
 });
@@ -1759,6 +1881,7 @@ commands.forEach(command => {
     button.textContent = command;
 
     button.addEventListener("click",() => {
+
         handleCommand(command);
     });
 
@@ -1771,20 +1894,14 @@ commands.forEach(command => {
 ===================================== */
 
 addMessage(
-    "ULTRON AI ONLINE. Welcome to your advanced command centre. Enable Wake Word once, allow microphone access, and say HEY ULTRON to activate your assistant.",
+    "ULTRON AI ONLINE. Welcome to your advanced command centre. Press MIC, allow microphone access, and speak your command. All systems are operational.",
     "bot"
 );
 
-status("SYSTEM READY. WAITING FOR WAKE WORD.");
-
-if (!SpeechRecognition) {
-
-    enableWake.disabled = true;
-
-    status("USE CHROME OR MICROSOFT EDGE.");
-}
+status("SYSTEM READY.");
 
 if (window.speechSynthesis) {
+
     speechSynthesis.getVoices();
 }
 
